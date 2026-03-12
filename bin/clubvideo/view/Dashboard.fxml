@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="30.0" styleClass="main-content" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="clubvideo.controller.DashboardController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <VBox HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="section-title" text="Tableau de Bord" />
+                  <Label fx:id="lastUpdateLabel" text="Mise à jour automatique activée" textFill="#94a3b8" />
+               </children>
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#refreshStatistics" styleClass="btn-secondary" text="🔄 Rafraîchir" />
+         </children>
+      </HBox>
+      
+      <!-- Statistiques Rapides -->
+      <GridPane hgap="20.0" vgap="20.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card">
+               <children>
+                  <Label text="Abonnés Actifs" textFill="#4e5d78">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalAbonnesLabel" text="0" textFill="#2c7be5">
+                     <font>
+                        <Font name="System Bold" size="28.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card" GridPane.columnIndex="1">
+               <children>
+                  <Label text="Cassettes Disponibles" textFill="#4e5d78">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalCassettesLabel" text="0" textFill="#2c7be5">
+                     <font>
+                        <Font name="System Bold" size="28.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card" GridPane.columnIndex="2">
+               <children>
+                  <Label text="Locations en cours" textFill="#4e5d78">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="activeLocationsLabel" text="0" textFill="#e63757">
+                     <font>
+                        <Font name="System Bold" size="28.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+      
+      <!-- Zone de contenu additionnel (Exemple) -->
+      <VBox spacing="15.0" styleClass="card" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Dernières Activités" textFill="#2e2e2e">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <VBox fx:id="activitiesContainer" spacing="10.0">
+                <!-- Les activités réelles seront insérées ici -->
+                <Label text="Aucune activité récente" textFill="#94a3b8" />
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</VBox>

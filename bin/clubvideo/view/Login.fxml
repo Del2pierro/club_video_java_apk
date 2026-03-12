@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="550.0" prefWidth="450.0" spacing="30.0" style="-fx-background-color: #FFFFFF;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="clubvideo.controller.LoginController">
+   <children>
+      <!-- Logo et Titre -->
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Label text="CLUB VIDEO" textFill="#2c7be5">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+            <Label text="Veuillez vous connecter pour continuer" textFill="#4e5d78">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+
+      <!-- Formulaire de Connexion dans une Card -->
+      <VBox spacing="20.0" styleClass="card" maxWidth="350.0">
+         <children>
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Nom d'utilisateur" textFill="#2e2e2e">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="usernameField" promptText="mot de passe" />
+               </children>
+            </VBox>
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Mot de passe" textFill="#2e2e2e">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="passwordField" promptText="mot de passe" />
+               </children>
+            </VBox>
+            
+            <Button fx:id="loginButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" prefHeight="45.0" styleClass="btn-primary" text="Connexion">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Button>
+            
+            <Label fx:id="errorLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" textFill="#e63757" />
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+      </VBox>
+      
+      <Label text="© 2026 Club Vidéo Management" textFill="#94a3b8">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
+   </children>
+   <padding>
+      <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+   </padding>
+</VBox>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="650.0" prefWidth="850.0" spacing="25.0" styleClass="page-container" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="clubvideo.controller.CassetteController">
+   <children>
+      <Label styleClass="section-title" text="🎬 Gestion des Cassettes" />
+      
+      <VBox spacing="15.0" styleClass="form-container">
+         <children>
+            <HBox spacing="15.0">
+               <children>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Titre du film" textFill="#94a3b8" />
+                        <TextField fx:id="titreField" promptText="titre" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Auteur / Réalisateur" textFill="#94a3b8" />
+                        <TextField fx:id="auteurField" promptText="" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox spacing="15.0">
+               <children>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Durée (min)" textFill="#94a3b8" />
+                        <TextField fx:id="dureeField" promptText="Ex: 148" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Prix de location (€)" textFill="#94a3b8" />
+                        <TextField fx:id="prixField" promptText="prix" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Catégorie" textFill="#94a3b8" />
+                        <TextField fx:id="categorieField" promptText="catégorie" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleAdd" styleClass="btn-success" text=" Ajouter Film" />
+                  <Button mnemonicParsing="false" onAction="#handleUpdate" styleClass="btn-warning" text=" Modifier" />
+                  <Button mnemonicParsing="false" onAction="#handleClear" style="-fx-background-color: transparent; -fx-text-fill: white;" text="Vider" />
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+
+      <TableView fx:id="cassetteTable" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="idCol" prefWidth="60.0" text="ID" />
+          <TableColumn fx:id="titreCol" prefWidth="250.0" text="Titre" />
+            <TableColumn fx:id="auteurCol" prefWidth="150.0" text="Auteur" />
+            <TableColumn fx:id="dureeCol" prefWidth="80.0" text="Durée" />
+            <TableColumn fx:id="prixCol" prefWidth="80.0" text="Prix" />
+            <TableColumn fx:id="catCol" prefWidth="120.0" text="Catégorie" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      
+      <HBox alignment="CENTER_RIGHT">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleDelete" styleClass="btn-secondary" text="Supprimer la sélection" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

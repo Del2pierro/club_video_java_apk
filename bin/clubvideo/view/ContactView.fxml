@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="25.0" styleClass="main-content" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox spacing="5.0">
+         <children>
+            <Label styleClass="section-title" text="Contactez le Support" />
+            <Label text="Un problème ? Envoyez-nous un message." textFill="#4e5d78" />
+         </children>
+      </VBox>
+      
+      <VBox spacing="20.0" styleClass="card" maxWidth="600.0">
+         <children>
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Sujet" textFill="#2e2e2e">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField promptText="Ex: Problème technique, question facture..." />
+               </children>
+            </VBox>
+            
+            <VBox spacing="8.0">
+               <children>
+                  <Label text="Message" textFill="#2e2e2e">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextArea prefHeight="200.0" promptText="Décrivez votre demande en détail..." wrapText="true" />
+               </children>
+            </VBox>
+            
+            <Button mnemonicParsing="false" styleClass="btn-primary" text="Envoyer le message" />
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</VBox>
